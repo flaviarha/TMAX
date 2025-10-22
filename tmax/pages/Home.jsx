@@ -1,5 +1,5 @@
-// src/pages/Home.jsx
 import React from "react";
+import { Link } from "react-router-dom"; // Importa o Link para navegação
 
 export default function Home() {
   return (
@@ -21,15 +21,23 @@ export default function Home() {
       <div className="flex flex-col items-center justify-center flex-grow py-10 bg-white">
         <h2 className="text-2xl font-bold mb-4">Comece fazendo seu login</h2>
 
-        <button className="bg-red-600 text-white text-lg px-10 py-2 rounded-full hover:bg-red-700 transition">
+        {/* ✅ Botão que leva para a página de Login */}
+        <Link
+          to="/login"
+          className="bg-red-600 text-white text-lg px-10 py-2 rounded-full hover:bg-red-700 transition"
+        >
           Login
-        </button>
+        </Link>
 
         <p className="mt-4 text-gray-700">
           Não tem uma conta?{" "}
-          <a href="#" className="text-red-600 font-semibold hover:underline">
+          {/* ✅ Link que leva direto para a página Register */}
+          <Link
+            to="/register"
+            className="text-red-600 font-semibold hover:underline"
+          >
             Crie uma!
-          </a>
+          </Link>
         </p>
       </div>
 
