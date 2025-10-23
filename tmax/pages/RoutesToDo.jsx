@@ -1,5 +1,5 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link} from "react-router-dom";
 
 export default function RoutesToDo() {
   const navigate = useNavigate();
@@ -36,11 +36,32 @@ export default function RoutesToDo() {
   return (
     <div className="flex flex-col min-h-screen bg-white font-sans">
       {/* NAVBAR */}
-      <nav className="bg-black text-white flex items-center justify-center gap-10 w-full py-3">
-        <div className="text-2xl font-bold hover:underline cursor-pointer">Comissão</div>
-        <img src="/logo.png" alt="Logo" className="h-20" />
-        <a href="#" className="text-2xl font-bold hover:underline cursor-pointer">Entregas pendentes</a>
-      </nav>
+     
+      <nav className="relative bg-black text-white flex items-center justify-center gap-10 w-full py-3">
+  {/* Botão Voltar usando Link */}
+  <Link
+    to="/"  // Coloque a rota para a qual quer voltar
+    className="absolute left-6 text-lg font-semibold hover:underline cursor-pointer"
+  >
+    ← Voltar para home
+  </Link>
+
+  <Link
+    to="/commission"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Comissão
+  </Link>
+
+  <img src="/logo.png" alt="Logo" className="h-20" />
+
+  <Link
+    to="/profile"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Seu Perfil
+  </Link>
+</nav>
 
       {/* Main */}
       <main className="flex flex-1 p-6 gap-6">

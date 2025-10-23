@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Login() {
   const [checked, setChecked] = useState(false);
@@ -8,12 +8,31 @@ export default function Login() {
   return (
     <div className="flex flex-col items-center justify-start min-h-screen bg-white">
       {/* NAVBAR */}
-      <nav className="bg-black text-white flex items-center justify-center gap-10 w-full py-3">
-        <div className="text-2xl font-bold hover:underline cursor-pointer">Comissão</div>
-        <img src="/logo.png" alt="Logo" className="h-20" />
-        <a href="#" className="text-2xl font-bold hover:underline cursor-pointer">Entregas Pendentes</a>
-      </nav>
+      <nav className="relative bg-black text-white flex items-center justify-center gap-10 w-full py-3">
+  {/* Botão Voltar usando Link */}
+  <Link
+    to="/"  // Coloque a rota para a qual quer voltar
+    className="absolute left-6 text-lg font-semibold hover:underline cursor-pointer"
+  >
+    ← Voltar para home
+  </Link>
 
+  <Link
+    to="/commission"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Comissão
+  </Link>
+
+  <img src="/logo.png" alt="Logo" className="h-20" />
+
+  <Link
+    to="/profile"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Seu Perfil
+  </Link>
+</nav>
       {/* CONTEÚDO CENTRAL */}
       <div className="flex flex-col items-center justify-center mt-20">
         <div className="bg-black text-white p-10 rounded-3xl w-96 text-center">
@@ -55,9 +74,14 @@ export default function Login() {
             alt="Instagram"
             className="w-6 h-6"
           />
-          <span className="text-gray-800 font-medium">
-            Siga nosso Instagram
-          </span>
+           <a
+      href="https://www.instagram.com/tmaxrestaurante?igsh=MWk2NWpqbmNlazFjNw=="
+      target="_blank"
+      rel="noopener noreferrer"
+      className="text-gray-800 font-medium hover:underline"
+    >
+      Siga nosso Instagram
+    </a>
         </div>
         <p className="text-sm text-gray-500">
           © Webtagger - 2024 Todos os Direitos Reservados

@@ -6,10 +6,15 @@ import Login from "../pages/Login";
 import Register from "../pages/Register";
 import DriverRegistration from "../pages/DriverRegistration";
 import MotorcycleRegistration from "../pages/MotorcycleRegistration";
-import Finalization from "../pages/Finalization";
 import RoutesToDo from "../pages/RoutesToDo";
 import RouteStarted from "../pages/RouteStart";
 import DeliveryFinalization from "../pages/DeliveryFinalization";
+import CarRegistration from "../pages/CarRegistration";
+import FinalizationCar from "../pages/FinalizationCar";
+import FinalizationMotorcycle from "../pages/FinalizationMotorcycle";
+import Profile from "../pages/Profile";
+import Commission from "../pages/Commission";
+import Finalization from "../pages/FinalizationMotorcycle";
 
 export default function App() {
   return (
@@ -17,16 +22,22 @@ export default function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/register" element={<Register />} />
-        <Route path="/login" element={<Login/>} />
+        <Route path="/login" element={<Login />} />
         <Route path="/driver-registration" element={<DriverRegistration />} />
-        <Route path="/motorcycle-registration" element={<MotorcycleRegistration />}/>
-        <Route path="/finalization" element={<Finalization />}/>
-        <Route path="/routestodo" element={<RoutesToDo />}/>
-        <Route path="/routestart" element={<RouteStarted/>}/>
-        <Route path="/deliveryfinalization" element={<DeliveryFinalization/>}/>
+        <Route path="/motorcycle-registration" element={<MotorcycleRegistration />} />
+        <Route path="/finalization" element={<Finalization />} />
+        <Route path="/routestodo" element={<RoutesToDo />} />
+        <Route path="/routestart" element={<RouteStarted />} />
+        <Route path="/deliveryfinalization" element={<DeliveryFinalization />} />
+        <Route path="/carregistration" element={<CarRegistration />} />
+        <Route path="/commission" element={<Commission/>} />
+        <Route path="/profile" element={<Profile/>} />
+        
 
+        {/* ✅ Novas rotas específicas */}
+        <Route path="/finalizationcar" element={<FinalizationCar />} />
+        <Route path="/finalizationmotorcycle" element={<FinalizationMotorcycle />} />
       </Routes>
     </Router>
   );
 }
-

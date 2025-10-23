@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 export default function Navbar() {
   const navigate = useNavigate();
@@ -36,7 +36,7 @@ export default function Navbar() {
         href="#"
         className="text-xl font-bold hover:underline cursor-pointer"
       >
-        Entregas pendentes
+        Seu perfil
       </a>
     </nav>
   );

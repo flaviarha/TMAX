@@ -1,9 +1,21 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom"; // ✅ Importa o Link e useNavigate
+import { Link, useNavigate } from "react-router-dom";
 
 export default function RegisterForm() {
   const [vehicle, setVehicle] = useState("");
-  const navigate = useNavigate(); // hook para navegação
+  const navigate = useNavigate();
+
+  const handleContinue = () => {
+    if (vehicle === "Moto") {
+      navigate("/motorcycle-registration"); // rota do cadastro da moto
+    } else if (vehicle === "Carro") {
+      navigate("/car-registration"); // 🚗 rota do cadastro do carro
+    } else if (vehicle === "Bike") {
+      navigate("/bike-registration"); // rota da bike (pode criar depois)
+    } else {
+      alert("Por favor, selecione um tipo de veículo antes de continuar!");
+    }
+  };
 
   return (
     <div className="flex flex-col min-h-screen items-center justify-start py-10 bg-white">
@@ -18,13 +30,11 @@ export default function RegisterForm() {
           placeholder="Seu nome completo"
           className="w-full mb-3 p-3 rounded-full bg-white text-gray-700 placeholder-gray-500 focus:outline-none"
         />
-
         <input
           type="text"
           placeholder="CPF"
           className="w-full mb-3 p-3 rounded-full bg-white text-gray-700 placeholder-gray-500 focus:outline-none"
         />
-
         <input
           type="text"
           placeholder="(11) 99999-9999"
@@ -43,9 +53,7 @@ export default function RegisterForm() {
         </p>
 
         {/* ===== ESCOLHA DO VEÍCULO ===== */}
-        <p className="text-center text-sm mb-3">
-          Como vai fazer suas corridas?
-        </p>
+        <p className="text-center text-sm mb-3">Como vai fazer suas corridas?</p>
 
         <div className="flex gap-3 mb-5">
           {["Bike", "Moto", "Carro"].map((type) => (
@@ -66,7 +74,7 @@ export default function RegisterForm() {
         {/* ===== BOTÃO CONTINUAR ===== */}
         <button
           className="bg-white text-black w-full py-3 rounded-full font-bold hover:bg-gray-200 transition"
-          onClick={() => navigate("/driver-registration")} // navega para cadastro do motorista
+          onClick={handleContinue}
         >
           Continuar
         </button>
@@ -81,7 +89,7 @@ export default function RegisterForm() {
         </div>
       </div>
 
-      {/* ===== Footer ===== */}
+      {/* ===== FOOTER ===== */}
       <footer className="bg-gray-50 text-center py-6 border-t mt-auto w-full">
         <div className="flex items-center justify-center gap-2 mb-2">
           <img
@@ -89,9 +97,7 @@ export default function RegisterForm() {
             alt="Instagram"
             className="w-6 h-6"
           />
-          <span className="text-gray-800 font-medium">
-            Siga nosso Instagram
-          </span>
+          <span className="text-gray-800 font-medium">Siga nosso Instagram</span>
         </div>
         <p className="text-sm text-gray-500">
           © Webtagger - 2024 Todos os Direitos Reservados

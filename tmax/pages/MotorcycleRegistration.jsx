@@ -1,8 +1,8 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom"; // <-- necessário para navegação
+import { useNavigate, Link } from "react-router-dom"; // <-- necessário para navegação
 
 export default function MotorcycleRegistration() {
-  const [motorcycleImage, setMotorcycleImage] = useState(null);
+  const [motorcycleImage, carImage, setMotorcycleImage] = useState(null);
   const navigate = useNavigate(); // hook de navegação
 
   const handleMotorcycleUpload = (e) => {
@@ -17,11 +17,31 @@ export default function MotorcycleRegistration() {
   return (
     <div className="flex flex-col min-h-screen bg-white font-sans">
       {/* NAVBAR compartilhada */}
-      <nav className="bg-black text-white flex items-center justify-center gap-10 w-full py-3">
-        <div className="text-2xl font-bold hover:underline cursor-pointer">Comissão</div>
-        <img src="/logo.png" alt="Logo" className="h-20" />
-        <a href="#" className="text-2xl font-bold hover:underline cursor-pointer">Entregas Pendentes</a>
-      </nav>
+      <nav className="relative bg-black text-white flex items-center justify-center gap-10 w-full py-3">
+  {/* Botão Voltar usando Link */}
+  <Link
+    to="/"  // Coloque a rota para a qual quer voltar
+    className="absolute left-6 text-lg font-semibold hover:underline cursor-pointer"
+  >
+    ← Voltar para home
+  </Link>
+
+  <Link
+    to="/commission"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Comissão
+  </Link>
+
+  <img src="/logo.png" alt="Logo" className="h-20" />
+
+  <Link
+    to="/profile"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Seu Perfil
+  </Link>
+</nav>
 
       {/* Main */}
       <main className="flex justify-center py-10 px-6 flex-1 w-full">
@@ -43,7 +63,7 @@ export default function MotorcycleRegistration() {
 
         {/* Form */}
         <div className="w-[400px] flex flex-col items-center">
-          <h1 className="text-2xl font-bold mb-6">Cadastro da Moto</h1>
+          <h1 className="text-2xl font-bold mb-6">Cadastro da Moto </h1>
 
           {/* Upload da moto */}
           <label className="border-2 border-dashed border-gray-600 rounded-lg p-4 mb-4 flex flex-col items-center cursor-pointer w-full">

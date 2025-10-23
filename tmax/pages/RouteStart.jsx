@@ -1,4 +1,4 @@
-import { useNavigate, useLocation } from "react-router-dom";
+import { useNavigate, useLocation, Link } from "react-router-dom";
 import { MapContainer, TileLayer, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import L from "leaflet";
@@ -26,27 +26,42 @@ export default function RouteStarted() {
 
   const routeInfo = {
     customer: delivery?.name || "João da Silva",
-    address: delivery?.address || "Rua das Flores, 123 - Nova Serra Verde",
+    address: delivery?.address || "Rua Olinto da costa garcia, 137 - Arvore Grande",
     lat: delivery?.lat ?? -19.8734,
     lng: delivery?.lng ?? -43.9419,
-    order: delivery?.order || "Entrega de documentos",
+    order: delivery?.order || "Onigiri e Poke",
     estimatedTime: delivery?.estimatedTime ? `${delivery.estimatedTime} min` : "15 min",
-    vehicle: delivery?.vehicle || "Honda CG 160 - Placa ABC-1234",
+
   };
 
   return (
     <div className="flex flex-col min-h-screen bg-white font-sans">
       {/* 🔹 NAVBAR ATUALIZADA */}
-      <nav className="bg-black text-white flex items-center justify-center gap-10 w-full py-3">
-        <div className="text-2xl font-bold hover:underline cursor-pointer">Comissão</div>
-        <img src="/logo.png" alt="Logo" className="h-20" />
-        <a
-          href="#"
-          className="text-2xl font-bold hover:underline cursor-pointer"
-        >
-          Entregas pendentes
-        </a>
-      </nav>
+      <nav className="relative bg-black text-white flex items-center justify-center gap-10 w-full py-3">
+  {/* Botão Voltar usando Link */}
+  <Link
+    to="/"  // Coloque a rota para a qual quer voltar
+    className="absolute left-6 text-lg font-semibold hover:underline cursor-pointer"
+  >
+    ← Voltar para home
+  </Link>
+
+  <Link
+    to="/commission"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Comissão
+  </Link>
+
+  <img src="/logo.png" alt="Logo" className="h-20" />
+
+  <Link
+    to="/profile"
+    className="text-2xl font-bold hover:underline cursor-pointer"
+  >
+    Seu Perfil
+  </Link>
+</nav>
 
       {/* Main */}
       <main className="flex flex-col items-center justify-center flex-1 p-6 w-full">
@@ -58,7 +73,6 @@ export default function RouteStarted() {
           <p><strong>Endereço:</strong> {routeInfo.address}</p>
           <p><strong>Pedido:</strong> {routeInfo.order}</p>
           <p><strong>Tempo Estimado:</strong> {routeInfo.estimatedTime}</p>
-          <p><strong>Veículo:</strong> {routeInfo.vehicle}</p>
         </div>
 
         {/* Mapa */}
